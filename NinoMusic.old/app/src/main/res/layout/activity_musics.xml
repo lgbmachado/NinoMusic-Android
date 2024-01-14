@@ -1,0 +1,235 @@
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <import type="android.view.View" />
+        <variable name="vm" type="com.nino.music.viewmodel.MusicsViewModel"/>
+    </data>
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/musicsActivity"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/layProgressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:visibility="@{vm.isEmpty() ? View.GONE : View.VISIBLE}">
+
+            <ProgressBar
+                android:visibility="visible"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/colorPrimaryDark"/>
+
+            <TextView
+                android:id="@+id/txtMsgProgressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerviewMusics"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:listitem="@layout/layout_music_item"/>
+
+        </LinearLayout>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/bottomSheet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:behavior_peekHeight="80dp"
+            app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
+            app:cardBackgroundColor="#eee"
+            app:cardCornerRadius="0dp"
+            app:cardElevation="8dp">
+
+            <RelativeLayout
+                android:id="@+id/layCtrlMusic"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:background="@color/colorPrimaryDark"
+                android:layout_alignParentTop="true"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="250dp"
+                    android:layout_height="75dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentBottom="true"
+                    android:background="@color/colorPrimaryDark"
+                    android:orientation="vertical"
+                    android:layout_alignParentLeft="true">
+
+                    <TextView
+                        android:id="@+id/musicPlayingName"
+                        android:layout_width="match_parent"
+                        android:textStyle="bold"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_marginEnd="5dp"
+                        android:textColor="@android:color/white"
+                        android:text="@{vm.musicPlayingName}"
+                        android:visibility="@{vm.isPlaying() ? View.VISIBLE : View.INVISIBLE}"
+                        tools:text="Título da Música em Execução"/>
+
+                    <TextView
+                        android:id="@+id/musicPlayingArtist"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_marginEnd="5dp"
+                        android:layout_marginBottom="2dp"
+                        android:textColor="@android:color/white"
+                        android:text="@{vm.musicPlayingArtist}"
+                        android:visibility="@{vm.isPlaying() ? View.VISIBLE : View.INVISIBLE}"
+                        tools:text="Artista da Música em Execução"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="75dp"
+                    android:layout_alignParentBottom="true"
+                    android:background="@color/colorPrimaryDark"
+                    android:orientation="horizontal"
+                    android:layout_alignParentRight="true"
+                    android:layout_alignParentEnd="true">
+
+                    <ImageView
+                        android:id="@+id/imgPrevius"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:src="@android:drawable/ic_media_previous"
+                        android:layout_gravity="center_vertical"
+                        android:onClick="@{vm::onPlayPreviusMusic}"
+                        android:visibility="@{vm.isPlaying() ? View.VISIBLE : View.INVISIBLE}"/>
+
+                    <ImageView
+                        android:id="@+id/imgPlayPause"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:src="@{vm.isPaused() ? @android:drawable/ic_media_play : @android:drawable/ic_media_pause}"
+                        android:layout_gravity="center_vertical"
+                        android:onClick="@{vm::onPlayPauseMusic}"
+                        android:visibility="@{vm.isPlaying() ? View.VISIBLE : View.INVISIBLE}"/>
+
+                    <ImageView
+                        android:id="@+id/imgNext"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:src="@android:drawable/ic_media_next"
+                        android:layout_gravity="center_vertical"
+                        android:onClick="@{vm::onPlayNextMusic}"
+                        android:visibility="@{vm.isPlaying() ? View.VISIBLE : View.INVISIBLE}"/>
+                </LinearLayout>
+
+                <SeekBar
+                    android:id="@+id/musicSeekBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="5dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:max="@{vm.maxProgress}"
+                    android:progress="@{vm.progress}"
+                    android:layout_marginBottom="5dp"
+                    android:layout_alignParentBottom="true"
+                    android:visibility="@{vm.isPlaying() ? View.VISIBLE : View.INVISIBLE}"/>
+
+            </RelativeLayout >
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="85dp">
+
+                <TextView
+                    android:id="@+id/textTimeMusic"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/colorPrimary"
+                    android:background="@color/colorAccent"
+                    android:textSize="50sp"
+                    android:text="@{vm.musicTimer}"/>
+
+                <TextView
+                    android:id="@+id/textAlbum"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/colorPrimary"
+                    android:background="@color/colorAccent"
+                    android:layout_marginStart="5dp"
+                    android:text="@{vm.musicAlbum}"
+                    android:layout_marginLeft="5dp" />
+
+                <TextView
+                    android:id="@+id/textYear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/colorPrimary"
+                    android:background="@color/colorAccent"
+                    android:layout_marginStart="5dp"
+                    android:text="@{vm.musicYear}"
+                    android:layout_marginLeft="5dp" />
+
+                <TextView
+                    android:id="@+id/textGenre"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/colorPrimary"
+                    android:layout_marginStart="5dp"
+                    android:text="@{vm.musicGenre}"
+                    android:layout_marginLeft="5dp" />
+
+                <ImageView
+                    android:id="@+id/imgCover"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:scaleType="centerCrop"
+                    android:layout_marginRight="5dp"
+                    app:pictureCover="@{vm.id}"/>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp">
+
+                    <TextView
+                        android:id="@+id/textLyrics"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scrollbars = "vertical"
+                        android:textAlignment="center"
+                        android:gravity="center_horizontal" />
+
+                </FrameLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Nino Music</string>
+
+    <string name="error_list_music">Falha ao obter a lista de músicas.</string>
+    <string name="default_info_message">Enter a GitHub username above to see its repositories</string>
+
+</resources>
