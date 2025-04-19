@@ -55,11 +55,11 @@ class MusicsViewModel(var context: Context?, var musicsListener: MusicsListener)
         context = null
     }
 
-    fun loadMusics(token: String) {
+    fun loadMusics() {
         isProgress.set(true)
         isEmpty.set(true)
         isInfo.set(false)
-        disposable  = musicsRepository.loadMusics(token)
+        disposable  = musicsRepository.loadMusics()
     }
 
     override fun onError(message: String) {
@@ -90,10 +90,7 @@ class MusicsViewModel(var context: Context?, var musicsListener: MusicsListener)
     }
 
     private fun getUrlMusic(idxMusic: Int): String{
-        return "${ServiceFactory.BASE_URL}:${ServiceFactory.PORT}/music?token=${Util.token(
-            Calendar.getInstance().getTime())}&id=${musics!!.get(
-            idxMusic
-        ).id}"
+        return "${ServiceFactory.BASE_URL}:${ServiceFactory.PORT}/playMusic/${musics!!.get(idxMusic).id}"
     }
 
     private fun playMusic(){
@@ -157,7 +154,7 @@ class MusicsViewModel(var context: Context?, var musicsListener: MusicsListener)
         @JvmStatic
         fun loadImageCoverRound(view: ImageView, idMusic:Long) {
             Glide.with(view.context)
-                .load("${ServiceFactory.BASE_URL}:${ServiceFactory.PORT}/music_cover?token=${Util.token(Calendar.getInstance().time)}&id=${idMusic}")
+                .load("${ServiceFactory.BASE_URL}:${ServiceFactory.PORT}/getCover/${idMusic}")
                 .apply(RequestOptions().centerCrop())
                 .error(R.drawable.ic_cover_default)
                 .into(view)

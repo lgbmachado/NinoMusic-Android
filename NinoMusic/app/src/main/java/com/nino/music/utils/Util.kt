@@ -11,7 +11,7 @@ object Util {
     private const val KEY1 = "1k4L6MFl54LFm65LgFM4z"
     private const val KEY2 = "F345i5M34tm3tK365k3m3"
 
-    fun token (now: Date): String {
+    fun token_ (now: Date): String {
         val dateFormat: DateFormat = SimpleDateFormat("yyyyMMddHHmm")
         dateFormat.timeZone = TimeZone.getTimeZone("Brazil/East")
 

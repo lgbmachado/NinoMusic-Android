@@ -67,7 +67,7 @@
                     android:paddingLeft="12dp"
                     android:paddingRight="12dp"
                     android:paddingTop="10dp"
-                    android:text="@{vm.artist}"
+                    android:text="@{vm.getMusicInfo()}"
                     android:textSize="14sp"
                     tools:text="Artista da Música" />
 

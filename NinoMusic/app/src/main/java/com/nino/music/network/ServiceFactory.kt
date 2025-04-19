@@ -12,8 +12,8 @@ class ServiceFactory {
 
     companion object {
 
-        const val PORT = 5000
-        const val BASE_URL = "http://192.168.0.100"
+        const val PORT = 8080
+        const val BASE_URL = "http://192.168.15.188"
         private const val TIMEOUT_CONNECT = 10
         private const val TIMEOUT_WRITE = 30
         private const val TIMEOUT_READ = 30

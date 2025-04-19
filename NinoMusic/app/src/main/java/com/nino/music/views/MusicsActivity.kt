@@ -32,7 +32,7 @@ class MusicsActivity : AppCompatActivity(), MusicsViewModel.MusicsListener {
         setupRecycleView()
         configBottonSheet()
 
-        viewModel.loadMusics(Util.token(getInstance().getTime()))
+        viewModel.loadMusics()
     }
 
     private fun setupBinding() {

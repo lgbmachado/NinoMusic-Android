@@ -20,8 +20,8 @@ class MusicsRepository(var context: Context, var dataListener: MusicsListener) {
         private var factory: ServiceFactory = ServiceFactory()
         private var api: ApiService = factory.provideApi()
 
-        fun loadMusics(token : String): DisposableObserver<List<Music>>? {
-            return api.getMusics(token)
+        fun loadMusics(): DisposableObserver<List<Music>>? {
+            return api.getMusics()
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(App.instance?.defaultSubscribeScheduler())
                 .subscribeWith(LongOperationObserver())

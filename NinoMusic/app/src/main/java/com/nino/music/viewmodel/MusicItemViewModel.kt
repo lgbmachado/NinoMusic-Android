@@ -22,6 +22,10 @@ class MusicItemViewModel(var context: Context, var music: Music, var clickListen
     var album: ObservableField<String> = ObservableField(music.album)
     var genre: ObservableField<String> = ObservableField(music.genre)
 
+    fun getMusicInfo(): String {
+        return music.artist + " ♦ " + music.album  + " ♦ " + music.genre
+    }
+
     fun onItemClick(view: View) {
         view.setOnClickListener(clickListener)
         view.callOnClick()
@@ -37,8 +41,7 @@ class MusicItemViewModel(var context: Context, var music: Music, var clickListen
         @JvmStatic
         fun loadImageCoverRound(view: ImageView, idMusic:Long) {
             Glide.with(view.context)
-                .load("${ServiceFactory.BASE_URL}:${ServiceFactory.PORT}/music_cover?token=${Util.token(
-                    Calendar.getInstance().getTime())}&id=${idMusic}")
+                .load("${ServiceFactory.BASE_URL}:${ServiceFactory.PORT}/getCover/${idMusic}")
                 .apply(RequestOptions().circleCrop())
                 .error(R.drawable.ic_cover_default)
                 .into(view)
