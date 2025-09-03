@@ -12,9 +12,8 @@ import com.nino.music.R
 import com.nino.music.adapters.MusicAdapter
 import com.nino.music.databinding.ActivityMusicsBinding
 import com.nino.music.models.Music
-import com.nino.music.utils.Util
 import com.nino.music.viewmodel.MusicsViewModel
-import java.util.Calendar.getInstance
+import com.nino.music.repositories.MusicServerRepository
 
 class MusicsActivity : AppCompatActivity(), MusicsViewModel.MusicsListener {
 
@@ -25,6 +24,18 @@ class MusicsActivity : AppCompatActivity(), MusicsViewModel.MusicsListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val musicServerRepository = MusicServerRepository(this, this)
+//        val localIP = netScan.getLocalIPAddress()
+        val localIP = "192.168.15.0"
+        if (localIP != null) {
+            val subnet = localIP.substringBeforeLast(".")
+            println("Rede detectada: $subnet.0/24")
+            musicServerRepository.pingAllIPsInSubnet(subnet)
+        } else {
+            println("Não foi possível obter o IP local.")
+        }
+
 
         binding = DataBindingUtil.setContentView(this, R.layout.activity_musics)
 

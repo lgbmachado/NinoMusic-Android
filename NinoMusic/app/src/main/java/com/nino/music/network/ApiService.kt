@@ -1,14 +1,15 @@
 package com.nino.music.network
 
 import com.nino.music.models.Music
+import com.nino.music.models.MusicServer
 import io.reactivex.Observable
 import retrofit2.http.GET
 import retrofit2.http.Query
 
 interface ApiService {
 
-//    @GET("server_info")
-//    fun getServerInfo(@Query("token") token: String): Observable<ServerInfo>
+    @GET("serverInfo")
+    fun getServerInfo(host: String): Observable<MusicServer>
 
     @GET("listMusics")
     fun getMusics(): Observable<List<Music>>

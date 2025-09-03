@@ -90,7 +90,8 @@ class MusicsViewModel(var context: Context?, var musicsListener: MusicsListener)
     }
 
     private fun getUrlMusic(idxMusic: Int): String{
-        return "${ServiceFactory.BASE_URL}:${ServiceFactory.PORT}/playMusic/${musics!!.get(idxMusic).id}"
+        val urlMusic = "${ServiceFactory.BASE_URL}:${ServiceFactory.PORT}/playMusic/${musics!!.get(idxMusic).idServer}"
+        return urlMusic
     }
 
     private fun playMusic(){
@@ -103,8 +104,8 @@ class MusicsViewModel(var context: Context?, var musicsListener: MusicsListener)
 
         mediaPlayer.setOnPreparedListener { mp ->
             mp.start()
-            id.set(musics!!.get(idxMusicPlaying).id)
-            musicPlayingName.set(musics!!.get(idxMusicPlaying).title)
+            id.set(musics!!.get(idxMusicPlaying).idServer.toLong())
+            musicPlayingName.set(musics!!.get(idxMusicPlaying).musicTitle)
             musicPlayingArtist.set(musics!!.get(idxMusicPlaying).artist)
             musicAlbum.set(musics!!.get(idxMusicPlaying).album)
             musicYear.set(musics!!.get(idxMusicPlaying).year)
@@ -126,7 +127,7 @@ class MusicsViewModel(var context: Context?, var musicsListener: MusicsListener)
     }
 
     fun onPlayPreviusMusic(v: View){
-        if (idxMusicPlaying>0){
+        if (idxMusicPlaying > 0){
             idxMusicPlaying--
             playMusic()
         }

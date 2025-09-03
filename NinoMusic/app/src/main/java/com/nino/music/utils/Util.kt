@@ -65,4 +65,16 @@ object Util {
         }
         return hash
     }
+
+    fun secondsToTime(seconds: Int): String {
+        val hour = seconds / 3600
+        val minute = seconds / 60 % 60
+        val second = seconds % 60
+
+        if (hour > 0) {
+            return "${"%02d".format(hour)}:${"%02d".format(minute)}:${"%02d".format(second)}"
+        } else {
+            return "${"%02d".format(minute)}:${"%02d".format(second)}"
+        }
+    }
 }

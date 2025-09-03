@@ -16,15 +16,9 @@ import java.util.*
 
 class MusicItemViewModel(var context: Context, var music: Music, var clickListener: View.OnClickListener): BaseObservable() {
 
-    var id: ObservableField<Long> = ObservableField(music.id)
-    var title: ObservableField<String> = ObservableField(music.title)
-    var artist: ObservableField<String> = ObservableField(music.artist)
-    var album: ObservableField<String> = ObservableField(music.album)
-    var genre: ObservableField<String> = ObservableField(music.genre)
-
-    fun getMusicInfo(): String {
-        return music.artist + " ♦ " + music.album  + " ♦ " + music.genre
-    }
+    var idServer: ObservableField<Int> = ObservableField(music.idServer)
+    var musicTitle: ObservableField<String> = ObservableField(music.musicTitle)
+    var musicInfo: ObservableField<String> = ObservableField(music.artist + " ♦ " + music.year + " ♦ " + music.genre + " ♦ " + Util.secondsToTime(music.duration))
 
     fun onItemClick(view: View) {
         view.setOnClickListener(clickListener)

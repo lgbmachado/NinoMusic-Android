@@ -34,7 +34,7 @@ class MusicsRepository(var context: Context, var dataListener: MusicsListener) {
             }
 
             override fun onError(e: Throwable?) {
-                dataListener.onError(context?.getString(R.string.error_list_music))
+                dataListener.onError(context?.getString(R.string.error_list_music).toString())
             }
 
             override fun onNext(value: List<Music>?) {
